@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium DNS — seniormerchants.com | BigRock</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    /* ── BigRock Tokens ─────────────────────────────
+       Orange   : #F58220
+       Dark text: #231F20
+       Gray text: #616868
+       Border   : #D8D8D9
+       Page bg  : #F5F5F5
+       White    : #FFFFFF
+    ──────────────────────────────────────────────── */
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 13px;
+      color: #231F20;
+      background: #F5F5F5;
+    }
+
+    /* ══════════════════════════════
+       TOP NAV  — BigRock dark bar
+    ══════════════════════════════ */
+    .top-nav {
+      background: #231F20;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .nav-logo-rock {
+      width: 32px; height: 32px;
+      background: #F58220;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -1px;
+    }
+    .nav-logo-text {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+    .nav-logo-text span { color: #F58220; }
+
+    /* ══════════════════════════════
+       CONTEXT BAR
+    ══════════════════════════════ */
+    .context-bar {
+      background: #fff;
+      border-bottom: 2px solid #D8D8D9;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .context-domain {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+    }
+    .domain-icon {
+      width: 36px; height: 36px;
+      background: #FFF3E6;
+      border: 1.5px solid #F9C48E;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px;
+    }
+    .domain-name { font-size: 15px; font-weight: 700; color: #231F20; }
+    .domain-meta { font-size: 11.5px; color: #616868; margin-top: 2px; display: flex; align-items: center; gap: 8px; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #E8F5E9;
+      color: #2E7D32;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .status-pill::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #43A047;
+    }
+
+    /* Tabs */
+    .page-tabs { display: flex; }
+    .page-tab {
+      padding: 15px 22px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #616868;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+      margin-bottom: -2px;
+    }
+    .page-tab:hover { color: #F58220; }
+    .page-tab.active { color: #F58220; border-bottom-color: #F58220; font-weight: 700; }
+
+    /* ══════════════════════════════
+       PAGE LAYOUT
+    ══════════════════════════════ */
+    .page-content { display: none; }
+    .page-content.active { display: block; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 28px 60px;
+    }
+
+    /* ══════════════════════════════
+       CARDS
+    ══════════════════════════════ */
+    .card {
+      background: #fff;
+      border: 1px solid #D8D8D9;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid #F0F0F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FAFAFA;
+    }
+    .card-header h3 {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: #616868;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+    .card-body { padding: 20px; }
+
+    /* ══════════════════════════════
+       TWO-COLUMN GRID
+    ══════════════════════════════ */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* ══════════════════════════════
+       NAMESERVERS
+    ══════════════════════════════ */
+    .ns-desc {
+      font-size: 12.5px;
+      color: #616868;
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+    .ns-list { list-style: none; margin: 0; padding: 0; }
+    .ns-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #F0F0F0;
+    }
+    .ns-item:last-child { border-bottom: none; }
+    .ns-index {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: #FFF3E6;
+      color: #F58220;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid #F9C48E;
+    }
+    .ns-value {
+      flex: 1;
+      font-family: "SF Mono", Consolas, "Courier New", monospace;
+      font-size: 12.5px;
+      color: #231F20;
+      background: #F5F5F5;
+      border: 1px solid #D8D8D9;
+      border-radius: 4px;
+      padding: 5px 10px;
+    }
+    .copy-btn {
+      font-size: 12px;
+      color: #F58220;
+      background: none;
+      border: 1.5px solid #F58220;
+      border-radius: 4px;
+      padding: 4px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .copy-btn:hover { background: #F58220; color: #fff; }
+    .copy-btn.copied { background: #E8F5E9; color: #2E7D32; border-color: #81C784; }
+
+    /* ══════════════════════════════
+       STEPS
+    ══════════════════════════════ */
+    .steps-list { list-style: none; margin: 0; padding: 0; }
+    .steps-list li {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #F0F0F0;
+      font-size: 13px;
+      color: #616868;
+      line-height: 1.5;
+      align-items: flex-start;
+    }
+    .steps-list li:last-child { border-bottom: none; }
+    .step-num {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: #F58220;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .steps-list li.done .step-num { background: #43A047; }
+    .steps-list li strong { color: #231F20; }
+    .prop-note {
+      font-size: 11.5px;
+      background: #FFF8EE;
+      border: 1px solid #F9C48E;
+      color: #E65100;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ══════════════════════════════
+       RECORDS TABLE TOOLBAR
+    ══════════════════════════════ */
+    .records-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid #F0F0F0;
+      background: #FAFAFA;
+      gap: 12px;
+    }
+    .toolbar-left .tl-title { font-size: 13.5px; font-weight: 700; color: #231F20; }
+    .toolbar-left .tl-desc  { font-size: 11.5px; color: #616868; margin-top: 2px; }
+    .tl-desc code {
+      background: #F0F0F0;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-family: "SF Mono", Consolas, monospace;
+    }
+    .btn-add {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 20px;
+      background: #F58220;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+    .btn-add:hover { background: #D97010; }
+
+    /* Search bar */
+    .search-bar-wrap {
+      padding: 10px 20px;
+      border-bottom: 1px solid #F0F0F0;
+    }
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #F5F5F5;
+      border: 1px solid #D8D8D9;
+      border-radius: 4px;
+      padding: 7px 12px;
+      max-width: 340px;
+    }
+    .search-bar input {
+      border: none; background: none;
+      font-size: 13px; color: #231F20;
+      outline: none; width: 100%;
+    }
+    .search-bar input::placeholder { color: #A0A0A0; }
+
+    /* ══════════════════════════════
+       DNS TABLE
+    ══════════════════════════════ */
+    .dns-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .dns-table thead th {
+      background: #F5F5F5;
+      padding: 10px 16px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #616868;
+      border-bottom: 1px solid #D8D8D9;
+    }
+    .dns-table tbody tr { border-bottom: 1px solid #F0F0F0; transition: background 0.1s; }
+    .dns-table tbody tr:last-child { border-bottom: none; }
+    .dns-table tbody tr:hover { background: #FFF8F2; }
+    .dns-table tbody td { padding: 12px 16px; vertical-align: middle; color: #231F20; }
+
+    /* Type badges — BigRock palette */
+    .type-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 3px;
+      letter-spacing: 0.3px;
+    }
+    .type-A     { background: #FFF3E6; color: #E65100; border: 1px solid #FFCC80; }
+    .type-AAAA  { background: #F3E5F5; color: #6A1B9A; border: 1px solid #CE93D8; }
+    .type-CNAME { background: #E8F5E9; color: #1B5E20; border: 1px solid #A5D6A7; }
+    .type-MX    { background: #FFF8E1; color: #E65100; border: 1px solid #FFE082; }
+    .type-TXT   { background: #F5F5F5; color: #424242; border: 1px solid #BDBDBD; }
+    .type-NS    { background: #FCE4EC; color: #880E4F; border: 1px solid #F48FB1; }
+    .type-SRV   { background: #FBE9E7; color: #BF360C; border: 1px solid #FFAB91; }
+    .type-CAA   { background: #E0F2F1; color: #004D40; border: 1px solid #80CBC4; }
+    .type-ALIAS { background: #E3F2FD; color: #0D47A1; border: 1px solid #90CAF9; }
+
+    .mono { font-family: "SF Mono", Consolas, monospace; font-size: 12px; }
+    .ttl-val { font-size: 12px; color: #616868; }
+
+    .action-link {
+      color: #F58220;
+      background: none; border: none;
+      font-size: 12px; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+      padding: 3px 7px; border-radius: 3px;
+      transition: background 0.1s;
+    }
+    .action-link:hover { background: #FFF3E6; }
+    .action-link.del { color: #C62828; }
+    .action-link.del:hover { background: #FFEBEE; }
+
+    /* Add record row */
+    .add-record-row { display: none; background: #FFF8F2; }
+    .add-record-row.visible { display: table-row; }
+    .add-record-row td { padding: 10px 16px; vertical-align: top; }
+    .inline-select, .inline-input {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid #D8D8D9;
+      border-radius: 4px;
+      font-size: 12.5px;
+      color: #231F20;
+      background: #fff;
+      font-family: inherit;
+    }
+    .inline-select:focus, .inline-input:focus {
+      outline: none;
+      border-color: #F58220;
+      box-shadow: 0 0 0 2px rgba(245,130,32,0.15);
+    }
+    .btn-save-rec {
+      padding: 7px 16px;
+      background: #F58220;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      margin-right: 6px;
+    }
+    .btn-cancel-rec {
+      padding: 7px 13px;
+      background: none;
+      color: #616868;
+      border: 1px solid #D8D8D9;
+      border-radius: 4px;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .val-msg { font-size: 11px; color: #C62828; margin-top: 3px; display: none; }
+
+    /* ══════════════════════════════
+       DNSSEC
+    ══════════════════════════════ */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid #F0F0F0;
+    }
+    .toggle-row .tb-title { font-size: 14px; font-weight: 700; color: #231F20; }
+    .toggle-row .tb-desc  { font-size: 12px; color: #616868; margin-top: 3px; }
+
+    .toggle-switch { position: relative; display: inline-block; width: 46px; height: 26px; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer;
+      inset: 0;
+      background: #D8D8D9;
+      border-radius: 26px;
+      transition: background 0.2s;
+    }
+    .slider::before {
+      content: '';
+      position: absolute;
+      height: 20px; width: 20px;
+      left: 3px; bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+    .toggle-switch input:checked + .slider { background: #F58220; }
+    .toggle-switch input:checked + .slider::before { transform: translateX(20px); }
+
+    .ds-panel { padding: 20px; }
+    .ds-intro {
+      font-size: 12.5px; color: #616868;
+      margin: 0 0 18px; line-height: 1.6;
+    }
+    .ds-intro strong { color: #231F20; }
+
+    .info-card {
+      background: #FAFAFA;
+      border: 1px solid #D8D8D9;
+      border-radius: 5px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .info-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #616868;
+      margin-bottom: 12px;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 20px;
+    }
+    .field-item { display: flex; flex-direction: column; gap: 3px; }
+    .fi-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #A0A0A0;
+    }
+    .fi-value {
+      font-family: "SF Mono", Consolas, monospace;
+      font-size: 12px;
+      color: #231F20;
+      word-break: break-all;
+    }
+    .field-item.span2 { grid-column: 1 / -1; }
+
+    .key-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .ksk { background: #FFF3E6; color: #E65100; border: 1px solid #FFCC80; }
+    .zsk { background: #E8F5E9; color: #1B5E20; border: 1px solid #A5D6A7; }
+
+    .subsection-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #231F20;
+      margin: 18px 0 10px;
+    }
+
+    /* ══════════════════════════════
+       DANGER ZONE
+    ══════════════════════════════ */
+    .danger-card {
+      background: #fff;
+      border: 1.5px solid #FFCDD2;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .danger-card .card-header { background: #FFF5F5; border-bottom-color: #FFCDD2; }
+    .danger-card .card-header h3 { color: #C62828; }
+    .danger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      gap: 20px;
+    }
+    .dr-title { font-size: 13.5px; font-weight: 700; color: #231F20; }
+    .dr-desc  { font-size: 12px; color: #616868; margin-top: 4px; }
+    .btn-danger {
+      padding: 9px 20px;
+      background: none;
+      color: #C62828;
+      border: 1.5px solid #EF9A9A;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .btn-danger:hover { background: #FFEBEE; border-color: #C62828; }
+
+    /* ══════════════════════════════
+       MODAL
+    ══════════════════════════════ */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(35,31,32,0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.visible { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 6px;
+      padding: 30px;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+    }
+    .modal-box h3 { margin: 0 0 10px; font-size: 16px; color: #231F20; }
+    .modal-box p  { font-size: 13px; color: #616868; margin: 0 0 22px; line-height: 1.55; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+    .btn-modal-confirm {
+      padding: 9px 20px;
+      background: #C62828; color: #fff;
+      border: none; border-radius: 4px;
+      font-size: 13px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .btn-modal-cancel {
+      padding: 9px 16px;
+      background: none; color: #616868;
+      border: 1px solid #D8D8D9; border-radius: 4px;
+      font-size: 13px; cursor: pointer; font-family: inherit;
+    }
+
+    /* ══════════════════════════════
+       TOAST
+    ══════════════════════════════ */
+    .toast {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      font-size: 13px;
+      padding: 11px 20px;
+      border-radius: 4px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      display: none; z-index: 2000;
+      align-items: center; gap: 8px;
+      background: #231F20; color: #fff;
+      font-weight: 600;
+    }
+    .toast.visible { display: flex; }
+    .toast.ok { background: #2E7D32; }
+    .toast .toast-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #F58220;
+      flex-shrink: 0;
+    }
+    .toast.ok .toast-dot { background: #A5D6A7; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     TOP NAV
+══════════════════════════════ -->
+<nav class="top-nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-rock">B</div>
+    <span class="nav-logo-text">Big<span>Rock</span></span>
+  </a>
+</nav>
+
+<!-- ══════════════════════════════
+     CONTEXT BAR + TABS
+══════════════════════════════ -->
+<div class="context-bar">
+  <div class="context-domain">
+    <div class="domain-icon">🌐</div>
+    <div>
+      <div class="domain-name">seniormerchants.com</div>
+      <div class="domain-meta">
+        Premium DNS Active &nbsp;·&nbsp; <span class="status-pill">Propagated</span>
+      </div>
+    </div>
+  </div>
+  <div class="page-tabs">
+    <div class="page-tab active" onclick="switchTab('dns', this)">DNS Records</div>
+    <div class="page-tab" onclick="switchTab('dnssec', this)">DNSSEC</div>
+    <div class="page-tab" onclick="switchTab('settings', this)">Settings</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 1 — DNS RECORDS
+══════════════════════════════════════════════════ -->
+<div id="page-dns" class="page-content active">
+  <div class="container">
+
+    <div class="two-col">
+
+      <!-- MY NAME SERVERS -->
+      <div class="card">
+        <div class="card-header"><h3>My Name Servers</h3></div>
+        <div class="card-body">
+          <p class="ns-desc">Point your domain to these name servers at your registrar to activate Premium DNS.</p>
+          <ul class="ns-list">
+            <li class="ns-item">
+              <span class="ns-index">1</span>
+              <span class="ns-value" id="ns0">ns1.sectigoweb.com</span>
+              <button class="copy-btn" onclick="copyNS(this,'ns0')">Copy</button>
+            </li>
+            <li class="ns-item">
+              <span class="ns-index">2</span>
+              <span class="ns-value" id="ns1">ns2.sectigoweb.com</span>
+              <button class="copy-btn" onclick="copyNS(this,'ns1')">Copy</button>
+            </li>
+            <li class="ns-item">
+              <span class="ns-index">3</span>
+              <span class="ns-value" id="ns2">ns3.sectigoweb.com</span>
+              <button class="copy-btn" onclick="copyNS(this,'ns2')">Copy</button>
+            </li>
+            <li class="ns-item">
+              <span class="ns-index">4</span>
+              <span class="ns-value" id="ns3">ns4.sectigoweb.com</span>
+              <button class="copy-btn" onclick="copyNS(this,'ns3')">Copy</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- HOW TO UPDATE NAME SERVERS -->
+      <div class="card">
+        <div class="card-header"><h3>How to Update Name Servers</h3></div>
+        <div class="card-body">
+          <ol class="steps-list">
+            <li class="done">
+              <span class="step-num">✓</span>
+              <div>Log in to your domain registrar (e.g. BigRock, Crazy Domains)</div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>Go to <strong>DNS Management</strong> for <strong>seniormerchants.com</strong></div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>Under <strong>Nameservers</strong>, click <strong>Change</strong></div>
+            </li>
+            <li>
+              <span class="step-num">4</span>
+              <div>Paste the 4 name server values from the left and click <strong>Save</strong></div>
+            </li>
+            <li>
+              <span class="step-num">5</span>
+              <div>
+                <strong>All done!</strong>
+                <div><span class="prop-note">⏱ Propagation can take up to 24 hours</span></div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DNS RECORDS TABLE -->
+    <div class="card">
+      <div class="records-toolbar">
+        <div class="toolbar-left">
+          <div class="tl-title">DNS Records</div>
+          <div class="tl-desc">Use <code>@</code> in the Name field for a root record on seniormerchants.com</div>
+        </div>
+        <button class="btn-add" onclick="toggleAddRow()">+ Add Record</button>
+      </div>
+
+      <div class="search-bar-wrap">
+        <div class="search-bar">
+          <svg width="14" height="14" fill="none" stroke="#A0A0A0" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" placeholder="Filter by name or type..." oninput="filterRecords(this.value)" />
+        </div>
+      </div>
+
+      <table class="dns-table">
+        <thead>
+          <tr>
+            <th style="width:90px;">Type</th>
+            <th style="width:170px;">Name</th>
+            <th>Value</th>
+            <th style="width:100px;">TTL</th>
+            <th style="width:110px;">Action</th>
+          </tr>
+        </thead>
+        <tbody id="dns-tbody">
+          <!-- Add record row -->
+          <tr class="add-record-row" id="add-record-row">
+            <td>
+              <select class="inline-select" id="new-type">
+                <option>A</option><option>AAAA</option><option>ALIAS</option>
+                <option>CAA</option><option>CNAME</option><option>MX</option>
+                <option>SRV</option><option>TXT</option><option>NS</option>
+              </select>
+            </td>
+            <td>
+              <input class="inline-input" id="new-name" type="text" placeholder="e.g. @ or www" />
+              <div class="val-msg" id="name-err">Name is required</div>
+            </td>
+            <td>
+              <input class="inline-input" id="new-value" type="text" placeholder="e.g. 192.0.2.1" />
+              <div class="val-msg" id="value-err">Value is required</div>
+            </td>
+            <td>
+              <select class="inline-select" id="new-ttl">
+                <option value="120">2 min</option>
+                <option value="300" selected>5 min</option>
+                <option value="600">10 min</option>
+                <option value="1800">30 min</option>
+                <option value="3600">1 hour</option>
+                <option value="21600">6 hours</option>
+                <option value="86400">1 day</option>
+              </select>
+            </td>
+            <td>
+              <button class="btn-save-rec" onclick="saveRecord()">Save</button>
+              <button class="btn-cancel-rec" onclick="toggleAddRow()">Cancel</button>
+            </td>
+          </tr>
+
+          <!-- Sample records -->
+          <tr data-type="A">
+            <td><span class="type-badge type-A">A</span></td>
+            <td class="mono">@</td>
+            <td class="mono">192.0.2.1</td>
+            <td class="ttl-val">1 hour</td>
+            <td>
+              <button class="action-link">Edit</button>
+              <button class="action-link del" onclick="deleteRow(this)">Delete</button>
+            </td>
+          </tr>
+          <tr data-type="CNAME">
+            <td><span class="type-badge type-CNAME">CNAME</span></td>
+            <td class="mono">www</td>
+            <td class="mono">seniormerchants.com</td>
+            <td class="ttl-val">1 hour</td>
+            <td>
+              <button class="action-link">Edit</button>
+              <button class="action-link del" onclick="deleteRow(this)">Delete</button>
+            </td>
+          </tr>
+          <tr data-type="MX">
+            <td><span class="type-badge type-MX">MX</span></td>
+            <td class="mono">@</td>
+            <td class="mono">10 mail.seniormerchants.com</td>
+            <td class="ttl-val">1 day</td>
+            <td>
+              <button class="action-link">Edit</button>
+              <button class="action-link del" onclick="deleteRow(this)">Delete</button>
+            </td>
+          </tr>
+          <tr data-type="TXT">
+            <td><span class="type-badge type-TXT">TXT</span></td>
+            <td class="mono">@</td>
+            <td class="mono">"v=spf1 include:_spf.google.com ~all"</td>
+            <td class="ttl-val">30 min</td>
+            <td>
+              <button class="action-link">Edit</button>
+              <button class="action-link del" onclick="deleteRow(this)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div id="no-results" style="display:none;text-align:center;padding:32px;color:#A0A0A0;font-size:13px;">
+        No records match your filter.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 2 — DNSSEC
+══════════════════════════════════════════════════ -->
+<div id="page-dnssec" class="page-content">
+  <div class="container">
+    <div class="card">
+
+      <div class="toggle-row">
+        <div>
+          <div class="tb-title">DNSSEC Signing</div>
+          <div class="tb-desc">Cryptographically signs your DNS records to prevent spoofing and cache poisoning</div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="dnssec-toggle" checked onchange="toggleDNSSEC(this)" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div id="dnssec-panel" class="ds-panel">
+        <p class="ds-intro">
+          Provide these <strong>Delegation Signing (DS) records</strong> to your domain registrar to complete DNSSEC setup.
+          Look for <strong>"DNSSEC"</strong> or <strong>"DS Records"</strong> under your registrar's DNS settings.
+        </p>
+
+        <!-- DS Record -->
+        <div class="info-card">
+          <div class="info-card-label">DS Record</div>
+          <div class="field-grid">
+            <div class="field-item">
+              <span class="fi-label">Key Tag</span>
+              <span class="fi-value">59656</span>
+            </div>
+            <div class="field-item">
+              <span class="fi-label">Algorithm</span>
+              <span class="fi-value">8 (RSA/SHA-256)</span>
+            </div>
+            <div class="field-item">
+              <span class="fi-label">Digest Type</span>
+              <span class="fi-value">2 (SHA-256)</span>
+            </div>
+            <div class="field-item">
+              <span class="fi-label">Last Updated</span>
+              <span class="fi-value">2026-04-14 08:35 UTC</span>
+            </div>
+            <div class="field-item span2">
+              <span class="fi-label">Digest</span>
+              <span class="fi-value">26B3CC5FE76650A092D6E0FBCF8EED8A9308234FFBA606127F250AC8435CB669</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection-title">DNS Keys</div>
+
+        <!-- KSK -->
+        <div class="info-card">
+          <span class="key-badge ksk">KSK — Key Signing Key</span>
+          <div class="field-grid">
+            <div class="field-item">
+              <span class="fi-label">Key ID</span>
+              <span class="fi-value">75211792</span>
+            </div>
+            <div class="field-item">
+              <span class="fi-label">Type</span>
+              <span class="fi-value">257</span>
+            </div>
+            <div class="field-item">
+              <span class="fi-label">Protocol</span>
+              <span class="fi-value">3</span>
+            </div>
+            <div class="field-item">
+              <span class="fi-label">Algorithm</span>
+              <span class="fi-value">8 (RSA/SHA-256)</span>
+            </div>
+            <div class="field-item span2">
+              <span class="fi-label">Public Key</span>
+              <span class="fi-value">AwEAAaE+spxaRDAE6JskXEZLgR3TSNhgMsRZ5zbkxSWnHALDlWS5CaSsThjWDwG5EAZ6ia8Vr9OdjBsHNZO3KyaR5Nb4eJc4SSyNzeFtqBGUD3bajBGs08jWylARbB3Jdc+KFmXEobciaCS+4rlR027BS0363/qLf+cVH0NvayFilTsnt1AkmhrRBHIHjXcNKavEVp7WYhgZuOeDaxNrgDfXG28=</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ZSK -->
+        <div class="info-card">
+          <span class="key-badge zsk">ZSK — Zone Signing Key</span>
+          <div class="field-grid">
+            <div class="field-item">
+              <span class="fi-label">Key ID</span>
+              <span class="fi-value">75211793</span>
+            </div>
+            <div class="field-item">
+              <span class="fi-label">Type</span>
+              <span class="fi-value">256</span>
+            </div>
+            <div class="field-item">
+              <span class="fi-label">Protocol</span>
+              <span class="fi-value">3</span>
+            </div>
+            <div class="field-item">
+              <span class="fi-label">Algorithm</span>
+              <span class="fi-value">8 (RSA/SHA-256)</span>
+            </div>
+            <div class="field-item span2">
+              <span class="fi-label">Public Key</span>
+              <span class="fi-value">AwEAAbhSr6xZ4/hz3JjGTVSv//IvuKPlMAYbOaTFkHw/jMS020e8OtNv/W0+uc78COCMq3vxmQSeXYO8jz3S4bQf4XjbqWi/l9k866YYm8YucSByqbV4+Xxg9aNrnfM4tZnrjg8hsK30OLBYZ4NWrlRZtSq5VzzmyCwkDwgvq2ab08Kt</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 3 — SETTINGS
+══════════════════════════════════════════════════ -->
+<div id="page-settings" class="page-content">
+  <div class="container">
+    <div class="danger-card">
+      <div class="card-header"><h3>⚠ Danger Zone</h3></div>
+      <div class="danger-row">
+        <div>
+          <div class="dr-title">Delete this website</div>
+          <div class="dr-desc">Permanently removes all DNS records, DNSSEC keys, and associated data. This cannot be undone.</div>
+        </div>
+        <button class="btn-danger" onclick="showModal()">Delete Website</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Delete Modal -->
+<div class="modal-overlay" id="del-modal">
+  <div class="modal-box">
+    <h3>Delete seniormerchants.com?</h3>
+    <p>This will permanently remove all DNS records, DNSSEC configuration, and backup data. There is no way to recover this data once deleted.</p>
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" onclick="hideModal()">Cancel</button>
+      <button class="btn-modal-confirm" onclick="hideModal(); showToast('Website deleted.', true)">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span class="toast-dot"></span>
+  <span id="toast-msg"></span>
+</div>
+
+<script>
+  function switchTab(tab, el) {
+    document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('page-' + tab).classList.add('active');
+  }
+
+  function copyNS(btn, id) {
+    navigator.clipboard.writeText(document.getElementById(id).textContent).then(function() {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(function() { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1800);
+    });
+  }
+
+  function toggleAddRow() {
+    var row = document.getElementById('add-record-row');
+    row.classList.toggle('visible');
+    if (row.classList.contains('visible')) document.getElementById('new-name').focus();
+  }
+
+  function saveRecord() {
+    var type  = document.getElementById('new-type').value;
+    var name  = document.getElementById('new-name').value.trim();
+    var val   = document.getElementById('new-value').value.trim();
+    var ttlEl = document.getElementById('new-ttl');
+    var ttlTxt = ttlEl.options[ttlEl.selectedIndex].text;
+
+    document.getElementById('name-err').style.display  = name ? 'none' : 'block';
+    document.getElementById('value-err').style.display = val  ? 'none' : 'block';
+    if (!name || !val) return;
+
+    var tr = document.createElement('tr');
+    tr.setAttribute('data-type', type);
+    tr.innerHTML =
+      '<td><span class="type-badge type-' + type + '">' + type + '</span></td>' +
+      '<td class="mono">' + esc(name) + '</td>' +
+      '<td class="mono">' + esc(val)  + '</td>' +
+      '<td class="ttl-val">' + ttlTxt + '</td>' +
+      '<td>' +
+        '<button class="action-link">Edit</button>' +
+        '<button class="action-link del" onclick="deleteRow(this)">Delete</button>' +
+      '</td>';
+    document.getElementById('dns-tbody').appendChild(tr);
+    document.getElementById('new-name').value  = '';
+    document.getElementById('new-value').value = '';
+    toggleAddRow();
+    showToast('Record added.', true);
+  }
+
+  function deleteRow(btn) { btn.closest('tr').remove(); showToast('Record deleted.'); }
+  function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function filterRecords(q) {
+    q = q.toLowerCase();
+    var rows = document.querySelectorAll('#dns-tbody tr:not(#add-record-row)');
+    var n = 0;
+    rows.forEach(function(r) {
+      var show = !q || r.textContent.toLowerCase().includes(q);
+      r.style.display = show ? '' : 'none';
+      if (show) n++;
+    });
+    document.getElementById('no-results').style.display = (q && !n) ? 'block' : 'none';
+  }
+
+  function toggleDNSSEC(cb) {
+    document.getElementById('dnssec-panel').style.display = cb.checked ? 'block' : 'none';
+    showToast('DNSSEC ' + (cb.checked ? 'enabled' : 'disabled') + '.', cb.checked);
+  }
+
+  function showModal() { document.getElementById('del-modal').classList.add('visible'); }
+  function hideModal() { document.getElementById('del-modal').classList.remove('visible'); }
+  document.getElementById('del-modal').addEventListener('click', function(e) { if (e.target===this) hideModal(); });
+
+  function showToast(msg, ok) {
+    var t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.className = 'toast visible' + (ok ? ' ok' : '');
+    setTimeout(function() { t.classList.remove('visible'); }, 2500);
+  }
+</script>
+
+</body>
+</html>
